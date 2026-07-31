@@ -22,6 +22,24 @@
         .tag {
             margin-right: 0.4rem;
         }
+        .content-collapse {
+            max-height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+        .content-collapse::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 5rem;
+            background: linear-gradient(transparent, #fff);
+            pointer-events: none;
+        }
+        .show-more-btn {
+            display: none;
+        }
     </style>
 </head>
 <body>
@@ -43,6 +61,9 @@
                     <div id="detailTags" class="mb-3"></div>
                     <div id="detailContent"></div>
                 </div>
+            </div>
+            <div class="text-left mb-3">
+                <button class="btn btn-outline-secondary mr-2" id="showMoreButton">展开全文</button>
             </div>
             <div class="text-left mb-5">
                 <button class="btn btn-outline-secondary mr-2" id="backButton">返回访谈列表</button>
@@ -92,16 +113,34 @@
             });
             var contentContainer = $('#detailContent');
             contentContainer.empty();
-            item.content.forEach(function (paragraph) {
-                contentContainer.append('<p>' + paragraph + '</p>');
-            });
-            $('#listView').addClass('d-none');
-            $('#detailView').removeClass('d-none');
+                    item.content.forEach(function (paragraph, index) {
+                        var paragraphHtml = '<p>' + paragraph + '</p>';
+                        contentContainer.append(paragraphHtml);
+                    });
+                    if (item.content.join('').length > 600) {
+                        contentContainer.addClass('content-collapse');
+                        $('#showMoreButton').removeClass('d-none').text('展开全文');
+                    } else {
+                        contentContainer.removeClass('content-collapse');
+                        $('#showMoreButton').addClass('d-none');
+                    }
         }
 
         $('#backButton').click(function () {
             $('#detailView').addClass('d-none');
             $('#listView').removeClass('d-none');
+        });
+
+        $('#showMoreButton').click(function () {
+            var contentContainer = $('#detailContent');
+            if (contentContainer.hasClass('content-collapse')) {
+                contentContainer.removeClass('content-collapse');
+                $(this).text('收起全文');
+            } else {
+                contentContainer.addClass('content-collapse');
+                $(this).text('展开全文');
+                window.scrollTo({ top: contentContainer.offset().top - 100, behavior: 'smooth' });
+            }
         });
 
         $(document).ready(function () {
