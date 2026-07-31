@@ -1,41 +1,82 @@
 # RateMySupervisor
-永久免费开源的导师评价数据、数据爬虫、无需编程基础的展示网页以及新信息补充平台
 
-# 如果你对编程没有了解、只想检索数据
-请直接下载文件，打开`html/index.html`，我写了一个简单的UI方便检索。由于调用了`bootstrap`和`jquery`，所以打开的时候最好保持网络连接（不打开也行啦，就是UI可能有点乱）。
+一个面向导师评价与研究生访谈的开源展示平台，包含数据爬取、数据转换和静态页面展示功能。
 
-# 获取原始数据
-`data`目录下储存了原始数据，其中：
-- `urfire.json`是从[导师推荐网](https://www.urfire.com/) 获取的原始数据，该网站目前正常运作，各位也可以前往支持。**本平台开源存储数据以备各种你懂得的不可抗力因素**。
-- `comments_data.json`是将数据转换为如下格式的`json`数据
+## 功能简介
+
+- 导师评价页面：按学校类别、学校、院系、导师筛选并查看导师评分与学生评价。
+- 访谈页面：展示研究生访谈主题列表，点击标题可以查看详细访谈记录。
+- 数据已拆分：访谈数据存放于 `html/interviews.js`，便于后续直接添加新访谈内容。
+- 支持离线本地打开，无需复杂后端环境。
+
+## 目录结构
+
+- `data/`
+  - `urfire.json`：从导师推荐网抓取的原始导师与评论数据。
+  - `comments_data.json`、`comments_data1.json`：已转换为页面展示使用的标准化评论数据。
+- `html/`
+  - `index.html`：项目首页，提供“导师评价”和“研究生访谈”入口。
+  - `review.html`：导师评价检索页面。
+  - `interview.html`：研究生访谈列表与详情页面。
+  - `interviews.js`：访谈数据源，方便后续补录访谈内容。
+  - `data.js` / `data1.js`：页面使用的导师评价数据脚本。
+- `src/`
+  - `urfire.py`：从 `urfire.com` 抓取导师与评论信息并转换格式的爬虫脚本。
+  - `html_render.py`：将 `comments_data.json` 转换为前端可直接加载的 `html/data.js`。
+
+## 如何打开
+
+### 直接打开
+
+1. 进入 `html/` 目录
+2. 双击打开 `index.html`
+
+### 使用本地服务器（推荐）
+
+1. 在项目根目录打开终端
+2. 运行：
+   ```bash
+   python -m http.server 8000
+   ```
+3. 浏览器访问：
+   ```text
+   http://127.0.0.1:8000/html/index.html
+   ```
+
+## 访谈内容如何添加
+
+当前访谈数据存放在 `html/interviews.js`：
+
+- 直接编辑 `interviews` 数组即可增加新记录
+- 每条记录包含 `id`, `title`, `interviewee`, `major`, `date`, `tags`, `content` 等字段
+
+示例：
+
+```js
+{
+  id: 4,
+  title: '访谈标题',
+  interviewee: '小张',
+  major: '计算机科学',
+  date: '2026-08-01',
+  tags: ['导师', '科研', '生活'],
+  content: [
+    '第一段内容。',
+    '第二段内容。'
+  ]
+}
 ```
-[
-  {
-    "school_cate": "", 
-    "university": "", 
-    "department": "", 
-    "supervisor": "", 
-    "rate": 0, 
-    "description": ""
-  }
-]
-```
 
-# 爬虫工具
-`src/urfire.py`是[导师推荐网](https://www.urfire.com/)的爬虫工具，并包含了一个并行爬取的实例。另有将原始格式转换为上述`comments_data.json`格式的函数。
+## 说明
 
-# UI工具
-`html/index.html`是使用`bootstrap`和`jquery`完成的简易的检索页面。数据存储在`html/data.js`中，由`src/html_render.py`通过`comments_data.json`生成。
+- 现在访问 `html/index.html` 将进入项目首页；选择“导师评价”可进入 `html/review.html`；选择“研究生访谈”可进入 `html/interview.html`。
+- 访谈详情页支持较长内容的收缩展示，点击“展开全文”可查看完整文本。
 
-# 新的数据
-我会不定期继续爬取其他数据，有数据的地方也烦请告知。  
-另外，朋友们也可以在本平台撰写评价，请前往这条issue：[在本issue下补充导师评价信息](https://github.com/kgco/RateMySupervisor/issues/1)，发帖请使用如下格式，方便爬虫爬取：
->学校类型：985/211/研究机构/其他/(海外院校请用英文直接填写国家名称，如：Japan)
->学校名称：示例：清化大学/Cambridge University  
->院系：示例：化学化工学院/无  
->导师姓名：示例：王五  
->评分：(1-5分制，乐意的话可以填写小数，如：4.8)  
->评价：示例：对学生很好，尽职尽责  
-我也会不定期爬取issue数据添加进来。
+## 后续扩展
 
-**祝各位都能有一个顺利美好的研究生生活。**
+- 如需进一步改为 `JSON` 数据源或后端接口接口加载，可继续扩展 `interview.html` 和 `html/interviews.js`。
+- 也可将访谈数据迁移到 `html/interviews.json`，然后用前端 `fetch` 加载。
+
+---
+
+**祝你项目开发顺利！**
