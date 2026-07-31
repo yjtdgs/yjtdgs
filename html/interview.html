@@ -37,6 +37,10 @@
             background: linear-gradient(transparent, #fff);
             pointer-events: none;
         }
+        .document-body {
+            white-space: pre-wrap;
+            line-height: 1.8;
+        }
         .show-more-btn {
             display: none;
         }
@@ -60,6 +64,7 @@
                     <p class="text-muted mb-1" id="detailMeta"></p>
                     <div id="detailTags" class="mb-3"></div>
                     <div id="detailContent"></div>
+                    <div id="detailDocument" class="document-body d-none"></div>
                 </div>
             </div>
             <div class="text-left mb-3">
@@ -112,17 +117,28 @@
                 tagsContainer.append('<span class="badge badge-pill badge-info tag">' + tag + '</span>');
             });
             var contentContainer = $('#detailContent');
+            var documentContainer = $('#detailDocument');
+            contentContainer.addClass('d-none');
+            documentContainer.addClass('d-none');
             contentContainer.empty();
-            item.content.forEach(function (paragraph, index) {
-                var paragraphHtml = '<p>' + paragraph + '</p>';
-                contentContainer.append(paragraphHtml);
-            });
-            if (item.content.join('').length > 600) {
-                contentContainer.addClass('content-collapse');
+            documentContainer.empty();
+            if (item.document) {
+                documentContainer.html(item.document);
                 $('#showMoreButton').removeClass('d-none').text('展开全文');
+                documentContainer.addClass('content-collapse').removeClass('d-none');
             } else {
-                contentContainer.removeClass('content-collapse');
-                $('#showMoreButton').addClass('d-none');
+                item.content.forEach(function (paragraph) {
+                    var paragraphHtml = '<p>' + paragraph + '</p>';
+                    contentContainer.append(paragraphHtml);
+                });
+                if (item.content.join('').length > 600) {
+                    contentContainer.addClass('content-collapse');
+                    $('#showMoreButton').removeClass('d-none').text('展开全文');
+                } else {
+                    contentContainer.removeClass('content-collapse');
+                    $('#showMoreButton').addClass('d-none');
+                }
+                contentContainer.removeClass('d-none');
             }
             $('#listView').addClass('d-none');
             $('#detailView').removeClass('d-none');
@@ -135,13 +151,15 @@
 
         $('#showMoreButton').click(function () {
             var contentContainer = $('#detailContent');
-            if (contentContainer.hasClass('content-collapse')) {
-                contentContainer.removeClass('content-collapse');
+            var documentContainer = $('#detailDocument');
+            var visibleContainer = contentContainer.is(':visible') ? contentContainer : documentContainer;
+            if (visibleContainer.hasClass('content-collapse')) {
+                visibleContainer.removeClass('content-collapse');
                 $(this).text('收起全文');
             } else {
-                contentContainer.addClass('content-collapse');
+                visibleContainer.addClass('content-collapse');
                 $(this).text('展开全文');
-                window.scrollTo({ top: contentContainer.offset().top - 100, behavior: 'smooth' });
+                window.scrollTo({ top: visibleContainer.offset().top - 100, behavior: 'smooth' });
             }
         });
 
