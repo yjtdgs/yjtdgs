@@ -113,17 +113,19 @@
             });
             var contentContainer = $('#detailContent');
             contentContainer.empty();
-                    item.content.forEach(function (paragraph, index) {
-                        var paragraphHtml = '<p>' + paragraph + '</p>';
-                        contentContainer.append(paragraphHtml);
-                    });
-                    if (item.content.join('').length > 600) {
-                        contentContainer.addClass('content-collapse');
-                        $('#showMoreButton').removeClass('d-none').text('展开全文');
-                    } else {
-                        contentContainer.removeClass('content-collapse');
-                        $('#showMoreButton').addClass('d-none');
-                    }
+            item.content.forEach(function (paragraph, index) {
+                var paragraphHtml = '<p>' + paragraph + '</p>';
+                contentContainer.append(paragraphHtml);
+            });
+            if (item.content.join('').length > 600) {
+                contentContainer.addClass('content-collapse');
+                $('#showMoreButton').removeClass('d-none').text('展开全文');
+            } else {
+                contentContainer.removeClass('content-collapse');
+                $('#showMoreButton').addClass('d-none');
+            }
+            $('#listView').addClass('d-none');
+            $('#detailView').removeClass('d-none');
         }
 
         $('#backButton').click(function () {
