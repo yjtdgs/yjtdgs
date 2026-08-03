@@ -1,56 +1,59 @@
 # RateMySupervisor
 
-一个面向导师评价与研究生访谈的开源展示平台，包含数据爬取、数据转换和静态页面展示功能。
+一个面向导师评价与研究生访谈的轻量展示平台，适合本地查看、编辑和展示高校导师/研究生体验数据。
 
-## 功能简介
+## 项目简介
 
-- 导师评价页面：按学校类别、学校、院系、导师筛选并查看导师评分与学生评价。
-- 访谈页面：展示研究生访谈主题列表，点击标题可以查看详细访谈记录。
-- 数据已拆分：访谈数据存放于 `html/interviews.js`，便于后续直接添加新访谈内容。
-- 支持离线本地打开，无需复杂后端环境。
+本项目包含两个核心功能：
+
+- **导师评价页面**：按学校类别、学校、院系、导师逐级筛选，或直接搜索导师姓名，查看评分与评价内容。
+- **研究生访谈页面**：展示访谈列表，点击标题查看访谈全文，并支持收缩/展开长文本。
+
+项目目前使用静态前端页面展示数据，适合本地运行和快速迭代。
 
 ## 目录结构
 
 - `data/`
-  - `urfire.json`：从导师推荐网抓取的原始导师与评论数据。
-  - `comments_data.json`、`comments_data1.json`：已转换为页面展示使用的标准化评论数据。
+  - `urfire.json`：原始抓取数据源。
+  - `comments_data.json`、`comments_data1.json`：标准化后用于前端的数据源。
 - `html/`
-  - `index.html`：项目首页，提供“导师评价”和“研究生访谈”入口。
+  - `index.html`：首页，提供“导师评价”和“研究生访谈”入口。
   - `review.html`：导师评价检索页面。
-  - `interview.html`：研究生访谈列表与详情页面。
-  - `interviews.js`：访谈数据源，方便后续补录访谈内容。
-  - `data.js` / `data1.js`：页面使用的导师评价数据脚本。
+  - `interview.html`：访谈列表与详情页面。
+  - `interviews.js`：访谈数据源文件。
+  - `data.js`、`data1.js`：前端导师评价数据脚本。
+- `server.py`：本地后端服务器，用于支持访谈保存和读取接口。
 - `src/`
-  - `urfire.py`：从 `urfire.com` 抓取导师与评论信息并转换格式的爬虫脚本。
-  - `html_render.py`：将 `comments_data.json` 转换为前端可直接加载的 `html/data.js`。
+  - `urfire.py`：爬取并转换导师评价数据的脚本。
+  - `html_render.py`：将 JSON 数据转换为前端可加载的 JS 数据文件。
 
-## 如何打开
+## 快速启动
 
-### 直接打开
+### 推荐方式：运行本地服务器
 
-1. 进入 `html/` 目录
-2. 双击打开 `index.html`
+在项目根目录执行：
 
-### 使用本地服务器（推荐）
+```bash
+python server.py
+```
 
-1. 在项目根目录打开终端
-2. 运行：
-   ```bash
-   python -m http.server 8000
-   ```
-3. 浏览器访问：
-   ```text
-   http://127.0.0.1:8000/html/index.html
-   ```
+然后访问：
 
-## 访谈内容如何添加
+```text
+http://127.0.0.1:8000/html/index.html
+```
 
-当前访谈数据存放在 `html/interviews.js`：
+### 备用方式：直接打开静态页面
 
-- 直接编辑 `interviews` 数组即可增加新记录
-- 每条记录包含 `id`, `title`, `interviewee`, `major`, `date`, `tags`, `content` 等字段
+也可以直接打开 `html/index.html`，但此方式仅支持静态展示，部分保存/加载功能需要后端服务器才能正常工作。
 
-示例：
+## 数据编辑说明
+
+### 访谈数据
+
+访谈内容存放在 `html/interviews.js`，直接编辑该文件中的 `interviews` 数组即可新增或修改访谈。
+
+推荐使用结构化字段：
 
 ```js
 {
@@ -67,16 +70,24 @@
 }
 ```
 
-## 说明
+### 导师评价数据
 
-- 现在访问 `html/index.html` 将进入项目首页；选择“导师评价”可进入 `html/review.html`；选择“研究生访谈”可进入 `html/interview.html`。
-- 访谈详情页支持较长内容的收缩展示，点击“展开全文”可查看完整文本。
+导师评价数据在 `html/data.js` 和 `html/data1.js` 中加载，数据来源于 `data/comments_data.json` / `data/comments_data1.json`。
 
-## 后续扩展
+如果你要更新评价数据，建议先在 `data/` 下编辑 JSON 文件，再使用 `src/html_render.py` 生成前端数据脚本。
 
-- 如需进一步改为 `JSON` 数据源或后端接口接口加载，可继续扩展 `interview.html` 和 `html/interviews.js`。
-- 也可将访谈数据迁移到 `html/interviews.json`，然后用前端 `fetch` 加载。
+## 主要页面说明
+
+- `html/index.html`：首页入口，包含导师评价和访谈两大功能。
+- `html/review.html`：导师评价查询页面，支持筛选和搜索。
+- `html/interview.html`：访谈展示页面，支持列表查看、详情展示和全文展开。
+
+## 其他说明
+
+- 本项目适合本地开发和演示，不依赖复杂后端。
+- 通过 `server.py` 运行可以支持保存访谈数据、读取本地保存结果。
+- 如果要上线或部署，可进一步扩展后端接口、用户权限和持久化存储。
 
 ---
 
-**祝你项目开发顺利！**
+感谢使用 `RateMySupervisor`，欢迎继续补充数据、优化页面和完善功能。

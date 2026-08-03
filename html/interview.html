@@ -15,9 +15,48 @@
             cursor: pointer;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
+        .btn {
+            font-weight: 700 !important;
+            border-width: 2px !important;
+            letter-spacing: 0.03em;
+        }
+        .btn-primary {
+            background-color: #ff6b00 !important;
+            border-color: #ff6b00 !important;
+        }
+        .btn-outline-primary {
+            color: #004085 !important;
+            border-color: #004085 !important;
+        }
+        .btn-outline-secondary {
+            color: #212529 !important;
+            border-color: #212529 !important;
+            background-color: #fff !important;
+        }
+        .btn-outline-secondary:hover,
+        .btn-outline-primary:hover,
+        .btn-danger:hover,
+        .btn-primary:hover {
+            opacity: 0.92;
+        }
+        .btn-danger {
+            background-color: #dc3545 !important;
+            border-color: #dc3545 !important;
+        }
         .interview-title:hover {
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        .card-title,
+        #detailTitle,
+        #detailDocument h1,
+        #detailDocument h2,
+        #detailDocument h3,
+        #detailDocument h4,
+        #detailDocument h5,
+        #detailDocument h6 {
+            font-weight: 700;
+            color: #000;
         }
         .tag {
             margin-right: 0.4rem;
@@ -39,7 +78,10 @@
         }
         .document-body {
             white-space: pre-wrap;
-            line-height: 1.8;
+            line-height: 2.5;
+        }
+        #detailContent p {
+            line-height: 2.5;
         }
         .show-more-btn {
             display: none;
@@ -50,7 +92,9 @@
     <div class="container content-box">
         <div class="text-center mb-4">
             <h1>研究生访谈</h1>
-            <p class="lead">点击下面的访谈标题查看完整记录，了解导师选择、实验生活与研究心得。</p>
+            <p class="lead">点击下面的访谈标题查看完整记录，了解导师选择、实验生活与研究心得。<br>
+                所有访谈的主持人均为我（XHS ID:小杨不说谎）,由于我本身是非专业访谈者，所以整体的访谈可能不太专业，请见谅</p>
+            <button class="btn btn-primary" id="addInterviewButton">新增访谈</button>
         </div>
 
         <div id="listView">
@@ -71,9 +115,69 @@
                 <button class="btn btn-outline-secondary mr-2" id="showMoreButton">展开全文</button>
             </div>
             <div class="text-left mb-5">
+                <button class="btn btn-danger mr-2" id="deleteInterviewButton">删除访谈</button>
                 <button class="btn btn-outline-secondary mr-2" id="backButton">返回访谈列表</button>
                 <a href="index.html" class="btn btn-outline-primary mr-2">返回首页</a>
                 <a href="review.html" class="btn btn-primary">查看导师评价</a>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-4">
+        <div class="alert alert-secondary" role="alert">
+            如果你也想参加访谈，可以在 XHS 单独找我或者看我主页的邮箱单独联系我，我们可以约视频访谈，或者按我的访谈模版你手动填写发我。
+             <br>访谈模版在这个html相同的路径下 名字是访谈内容，我的邮箱地址是 xiaoyang11291@gmail.com
+        </div>
+    </div>
+
+    <div class="modal fade" id="addInterviewModal" tabindex="-1" role="dialog" aria-labelledby="addInterviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addInterviewModalLabel">新增访谈</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="关闭">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="addInterviewForm">
+                        <div class="form-group">
+                            <label for="interviewTitle">访谈标题</label>
+                            <input type="text" class="form-control" id="interviewTitle" placeholder="请输入访谈标题" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="intervieweeName">受访者</label>
+                                <input type="text" class="form-control" id="intervieweeName" placeholder="请输入受访者姓名" required>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="interviewMajor">专业</label>
+                                <input type="text" class="form-control" id="interviewMajor" placeholder="请输入专业" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-md-6">
+                                <label for="interviewDate">日期</label>
+                                <input type="date" class="form-control" id="interviewDate" required>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="interviewTags">标签</label>
+                                <input type="text" class="form-control" id="interviewTags" placeholder="请输入标签，逗号分隔">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="interviewDescription">访谈简介</label>
+                            <input type="text" class="form-control" id="interviewDescription" placeholder="请输入一句访谈描述" maxlength="80">
+                        </div>
+                        <div class="form-group">
+                            <label for="interviewDocument">访谈内容</label>
+                            <textarea class="form-control" id="interviewDocument" rows="6" placeholder="请输入访谈全文" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" id="saveInterviewButton">保存访谈</button>
+                </div>
             </div>
         </div>
     </div>
@@ -86,12 +190,14 @@
             var container = $('#interviewList');
             container.empty();
             interviews.forEach(function (item) {
+                var descriptionHtml = item.description ? '<p class="card-text text-muted text-truncate" style="max-height: 1.5rem; overflow: hidden;">' + item.description + '</p>' : '';
                 var card = $(
                     '<div class="col-md-4 mb-4">' +
                         '<div class="card interview-title" data-id="' + item.id + '">' +
                             '<div class="card-body">' +
                                 '<h5 class="card-title">' + item.title + '</h5>' +
                                 '<p class="card-text text-muted">' + item.interviewee + ' • ' + item.major + '</p>' +
+                                descriptionHtml +
                                 '<p class="card-text"><small>日期：' + item.date + '</small></p>' +
                             '</div>' +
                         '</div>' +
@@ -104,7 +210,123 @@
             });
         }
 
+        var savedInterviewsKey = 'savedInterviews';
+
+        function getStoredInterviews() {
+            var raw = localStorage.getItem(savedInterviewsKey);
+            if (!raw) {
+                return [];
+            }
+            try {
+                var parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                console.warn('本地缓存解析失败，清空旧缓存。', e);
+                localStorage.removeItem(savedInterviewsKey);
+                return [];
+            }
+        }
+
+        function saveStoredInterviews(data) {
+            try {
+                localStorage.setItem(savedInterviewsKey, JSON.stringify(Array.isArray(data) ? data : []));
+            } catch (e) {
+                console.warn('保存本地缓存失败', e);
+            }
+        }
+
+        function loadSavedInterviews() {
+            var localSaved = getStoredInterviews();
+            return fetch('/load_interviews')
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('无法加载保存的访谈');
+                    }
+                    return response.json();
+                })
+                .then(function (remoteSaved) {
+                    if (!Array.isArray(remoteSaved)) {
+                        return localSaved;
+                    }
+                    var all = remoteSaved.slice();
+                    var existingIds = all.map(function (item) { return item.id; });
+                    localSaved.forEach(function (item) {
+                        if (existingIds.indexOf(item.id) === -1) {
+                            all.push(item);
+                        }
+                    });
+                    return all;
+                })
+                .catch(function () {
+                    console.warn('后端加载失败，使用本地缓存或默认数据。');
+                    return localSaved;
+                });
+        }
+
+        function saveInterviewToServer(interview) {
+            return fetch('/save_interview', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(interview)
+            }).then(function (response) {
+                if (!response.ok) {
+                    throw new Error('保存到文件失败');
+                }
+                return response.json();
+            }).then(function (savedInterview) {
+                var stored = getStoredInterviews();
+                stored = stored.filter(function (item) {
+                    return item.id !== savedInterview.id;
+                });
+                stored.push(savedInterview);
+                saveStoredInterviews(stored);
+                return savedInterview;
+            }).catch(function (error) {
+                console.warn('保存到服务失败，使用本地缓存。', error);
+                var stored = getStoredInterviews();
+                stored = stored.filter(function (item) {
+                    return item.id !== interview.id;
+                });
+                stored.push(interview);
+                saveStoredInterviews(stored);
+                return interview;
+            });
+        }
+
+        function deleteInterviewFromServer(id) {
+            return fetch('/delete_interview', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ id: id })
+            }).then(function (response) {
+                if (!response.ok) {
+                    throw new Error('删除请求失败');
+                }
+                return response.json();
+            }).then(function () {
+                var stored = getStoredInterviews();
+                stored = stored.filter(function (item) {
+                    return item.id !== id;
+                });
+                saveStoredInterviews(stored);
+            }).catch(function (error) {
+                console.warn('删除服务失败，仍更新本地缓存。', error);
+                var stored = getStoredInterviews();
+                stored = stored.filter(function (item) {
+                    return item.id !== id;
+                });
+                saveStoredInterviews(stored);
+            });
+        }
+
+        var currentInterviewId = null;
+
         function showInterviewDetail(id) {
+            currentInterviewId = id;
             var item = interviews.find(function (record) {
                 return record.id === id;
             });
@@ -126,7 +348,7 @@
                 documentContainer.html(item.document);
                 $('#showMoreButton').removeClass('d-none').text('展开全文');
                 documentContainer.addClass('content-collapse').removeClass('d-none');
-            } else {
+            } else if (Array.isArray(item.content)) {
                 item.content.forEach(function (paragraph) {
                     var paragraphHtml = '<p>' + paragraph + '</p>';
                     contentContainer.append(paragraphHtml);
@@ -139,6 +361,10 @@
                     $('#showMoreButton').addClass('d-none');
                 }
                 contentContainer.removeClass('d-none');
+            } else {
+                contentContainer.html('<p>暂无内容</p>');
+                contentContainer.removeClass('d-none');
+                $('#showMoreButton').addClass('d-none');
             }
             $('#listView').addClass('d-none');
             $('#detailView').removeClass('d-none');
@@ -163,8 +389,88 @@
             }
         });
 
+        $('#deleteInterviewButton').click(function () {
+            if (currentInterviewId === null) {
+                return;
+            }
+            if (!confirm('确认删除当前访谈记录吗？')) {
+                return;
+            }
+            interviews = interviews.filter(function (item) {
+                return item.id !== currentInterviewId;
+            });
+            deleteInterviewFromServer(currentInterviewId).finally(function () {
+                currentInterviewId = null;
+                renderInterviewList();
+                $('#detailView').addClass('d-none');
+                $('#listView').removeClass('d-none');
+            });
+        });
+
+        $('#addInterviewButton').click(function () {
+            $('#addInterviewModal').modal('show');
+            var today = new Date().toISOString().slice(0, 10);
+            $('#interviewDate').val(today);
+            $('#interviewTitle').val('');
+            $('#intervieweeName').val('');
+            $('#interviewMajor').val('');
+            $('#interviewTags').val('');
+            $('#interviewDocument').val('');
+        });
+
+        $('#saveInterviewButton').click(function () {
+            var title = $('#interviewTitle').val().trim();
+            var interviewee = $('#intervieweeName').val().trim();
+            var major = $('#interviewMajor').val().trim();
+            var date = $('#interviewDate').val();
+            var tags = $('#interviewTags').val().split(',').map(function (tag) { return tag.trim(); }).filter(function (tag) { return tag; });
+            var description = $('#interviewDescription').val().trim();
+            var documentText = $('#interviewDocument').val().trim();
+
+            if (!title || !interviewee || !major || !date || !documentText) {
+                alert('请填写所有必填项。');
+                return;
+            }
+
+            var nextId = interviews.reduce(function (maxId, item) {
+                return Math.max(maxId, item.id);
+            }, 0) + 1;
+            var newInterview = {
+                id: nextId,
+                title: title,
+                interviewee: interviewee,
+                major: major,
+                date: date,
+                tags: tags.length ? tags : ['未分类'],
+                description: description || '',
+                document: documentText
+            };
+
+            interviews.push(newInterview);
+            saveInterviewToServer(newInterview).finally(function () {
+                renderInterviewList();
+                $('#addInterviewModal').modal('hide');
+                var card = $('.interview-title[data-id="' + newInterview.id + '"]');
+                if (card.length) {
+                    card.trigger('click');
+                }
+            });
+        });
+
         $(document).ready(function () {
-            renderInterviewList();
+            loadSavedInterviews().then(function (saved) {
+                if (Array.isArray(saved)) {
+                    var existingIds = interviews.map(function (item) { return item.id; });
+                    saved.forEach(function (item) {
+                        if (existingIds.indexOf(item.id) === -1) {
+                            interviews.push(item);
+                        }
+                    });
+                }
+                renderInterviewList();
+            }).catch(function () {
+                renderInterviewList();
+            });
         });
     </script>
 </body>
